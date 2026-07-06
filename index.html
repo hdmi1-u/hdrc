@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HRDC — Human Rights in Democracy Centre | Redesign Concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Work+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --plum-deep:#2A0927;
+    --plum-mid:#5A1250;
+    --plum-soft:#7A1E63;
+    --magenta:#C81B77;
+    --magenta-bright:#E23C93;
+    --gold:#C9A24B;
+    --gold-soft:#E8CE8E;
+    --cream:#FBF3EF;
+    --cream-dim:#F3E6E9;
+    --ink:#20101C;
+    --ink-soft:#5B3E52;
+    --white:#FFFFFF;
+    --radius-lg:28px;
+    --radius-md:18px;
+    --radius-sm:10px;
+    --shadow-plum: 0 20px 50px -20px rgba(42,9,39,0.45);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} *{animation:none!important; transition:none!important;} }
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Work Sans', sans-serif;
+    font-weight:400;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{
+    font-family:'Fraunces', serif;
+    margin:0;
+    color:var(--ink);
+    letter-spacing:-0.01em;
+  }
+  em{
+    font-style:italic;
+    color:var(--magenta);
+  }
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 32px;}
+  @media (max-width:640px){.wrap{padding:0 20px;}}
+
+  .eyebrow{
+    font-family:'Space Grotesk', sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.16em;
+    font-size:12.5px;
+    font-weight:600;
+    color:var(--magenta);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:8px;height:8px;border-radius:50%;
+    background:var(--gold);
+    display:inline-block;
+  }
+
+  /* NAV */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(251,243,239,0.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(42,9,39,0.08);
+  }
+  nav.wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:82px;
+  }
+  .brand{display:flex; align-items:center; gap:12px;}
+  .brand img{height:46px; width:auto; border-radius:50%;}
+  .brand-text{display:flex; flex-direction:column; line-height:1.1;}
+  .brand-text .b1{font-family:'Fraunces', serif; font-weight:600; font-size:17px; color:var(--ink);}
+  .brand-text .b2{font-family:'Space Grotesk', sans-serif; font-size:10px; letter-spacing:0.12em; text-transform:uppercase; color:var(--ink-soft);}
+  .navlinks{display:flex; gap:30px; font-size:14.5px; font-weight:500;}
+  .navlinks a{position:relative; padding:6px 0; color:var(--ink);}
+  .navlinks a::after{
+    content:""; position:absolute; left:0; bottom:0; height:2px; width:0%;
+    background:var(--magenta); transition:width .25s ease;
+  }
+  .navlinks a:hover::after{width:100%;}
+  .navcta{display:flex; align-items:center; gap:14px;}
+
+  /* LANGUAGE SWITCH */
+  .lang-switch{
+    display:flex; align-items:center; background:rgba(90,18,80,0.08);
+    border-radius:100px; padding:4px; gap:2px; flex-shrink:0;
+  }
+  .lang-btn{
+    border:none; background:transparent; cursor:pointer;
+    font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:12.5px;
+    padding:7px 13px; border-radius:100px; color:var(--ink-soft); transition:background .2s ease, color .2s ease;
+  }
+  .lang-btn.active{background:var(--magenta); color:var(--white);}
+
+  /* HAMBURGER */
+  .hamburger{
+    display:none; flex-direction:column; justify-content:center; gap:5px;
+    width:40px; height:40px; border:none; background:transparent; cursor:pointer; padding:0;
+    flex-shrink:0;
+  }
+  .hamburger span{display:block; width:22px; height:2px; background:var(--ink); border-radius:2px; transition:transform .25s ease, opacity .25s ease;}
+  .hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+  .hamburger.open span:nth-child(2){opacity:0;}
+  .hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+  .mobile-drawer{
+    position:fixed; top:0; right:0; height:100vh; width:min(320px, 84vw);
+    background:var(--cream); z-index:100; box-shadow:-20px 0 50px -20px rgba(42,9,39,0.4);
+    transform:translateX(100%); transition:transform .3s ease;
+    padding:100px 28px 28px; display:flex; flex-direction:column; gap:6px; overflow-y:auto;
+  }
+  .mobile-drawer.open{transform:translateX(0);}
+  .mobile-drawer a{padding:14px 4px; font-size:16px; font-weight:600; border-bottom:1px solid rgba(90,18,80,0.1); color:var(--ink);}
+  .mobile-drawer .btn{margin-top:18px;}
+  .drawer-backdrop{
+    position:fixed; inset:0; background:rgba(42,9,39,0.45); z-index:99;
+    opacity:0; pointer-events:none; transition:opacity .3s ease;
+  }
+  .drawer-backdrop.open{opacity:1; pointer-events:auto;}
+  .drawer-close{position:absolute; top:26px; right:24px; background:none; border:none; font-size:26px; color:var(--ink); cursor:pointer;}
+
+  @media (max-width:1024px){
+    .navcta .btn-outline{display:none;}
+  }
+  @media (max-width:900px){
+    .hamburger{display:flex;}
+    .navcta{gap:10px;}
+  }
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    padding:12px 26px; border-radius:100px;
+    font-weight:600; font-size:14.5px; font-family:'Work Sans',sans-serif;
+    cursor:pointer; border:1.5px solid transparent; transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
+    white-space:nowrap;
+  }
+  .btn-fill{background:var(--magenta); color:var(--white); box-shadow:0 10px 24px -10px rgba(200,27,119,0.6);}
+  .btn-fill:hover{transform:translateY(-2px); box-shadow:0 16px 30px -10px rgba(200,27,119,0.75);}
+  .btn-gold{background:var(--gold); color:var(--plum-deep); box-shadow:0 10px 24px -10px rgba(201,162,75,0.6);}
+  .btn-gold:hover{transform:translateY(-2px);}
+  .btn-outline{border-color:var(--ink); color:var(--ink); background:transparent;}
+  .btn-outline:hover{background:var(--ink); color:var(--cream);}
+  .btn-outline-light{border-color:rgba(255,255,255,0.55); color:var(--white); background:transparent;}
+  .btn-outline-light:hover{background:rgba(255,255,255,0.15);}
+  @media (max-width:900px){ .navlinks{display:none;} }
+
+  /* HERO */
+  .hero{
+    position:relative;
+    background:radial-gradient(120% 140% at 15% 0%, var(--plum-soft) 0%, var(--plum-mid) 38%, var(--plum-deep) 78%);
+    color:var(--cream);
+    overflow:hidden;
+    padding:96px 0 120px;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; top:-10%; right:-14%;
+    width:780px; height:780px;
+    border-radius:50%;
+    border:1px solid rgba(232,206,142,0.25);
+  }
+  .hero::after{
+    content:"";
+    position:absolute; top:6%; right:-4%;
+    width:560px; height:560px;
+    border-radius:50%;
+    border:1px solid rgba(232,206,142,0.18);
+  }
+  .hero-badge-ring{
+    position:absolute; right:6%; top:16%;
+    width:360px; height:360px; border-radius:50%;
+    background:conic-gradient(from 180deg, var(--gold), var(--magenta-bright), var(--gold));
+    opacity:0.16;
+    filter:blur(2px);
+  }
+  .hero-inner{position:relative; z-index:2; display:grid; grid-template-columns:1.15fr 0.85fr; gap:56px; align-items:center;}
+  @media (max-width:920px){ .hero-inner{grid-template-columns:1fr;} }
+  .hero-tags{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:26px;}
+  .tag-pill{
+    font-family:'Space Grotesk', sans-serif; font-size:12px; letter-spacing:0.08em;
+    padding:7px 14px; border-radius:100px; border:1px solid rgba(251,243,239,0.35);
+    color:var(--gold-soft);
+  }
+  .hero h1{
+    font-size:clamp(38px, 5.4vw, 64px);
+    font-weight:600;
+    line-height:1.06;
+    color:var(--white);
+  }
+  .hero h1 .accent{
+    font-style:italic; font-weight:500; color:var(--gold-soft);
+  }
+  .hero p.lead{
+    margin-top:24px; font-size:18px; max-width:520px; color:rgba(251,243,239,0.82);
+  }
+  .hero-ctas{display:flex; gap:16px; margin-top:36px; flex-wrap:wrap;}
+  .hero-visual{
+    position:relative; border-radius:32px; overflow:hidden;
+    aspect-ratio:4/5; box-shadow:var(--shadow-plum);
+  }
+  .hero-visual img{width:100%; height:100%; object-fit:cover;}
+  .hero-visual .stat-float{
+    position:absolute; left:20px; bottom:20px;
+    background:rgba(32,10,28,0.72); backdrop-filter:blur(6px);
+    border:1px solid rgba(232,206,142,0.35);
+    border-radius:20px; padding:18px 22px; color:var(--cream);
+    display:flex; align-items:center; gap:14px;
+  }
+  .stat-float .ring{
+    width:52px; height:52px; border-radius:50%;
+    border:3px solid var(--gold); display:flex; align-items:center; justify-content:center;
+    font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:11px; color:var(--gold-soft);
+  }
+  .stat-float .num{font-family:'Fraunces',serif; font-weight:600; font-size:22px; color:var(--white);}
+  .stat-float .lbl{font-size:12px; color:rgba(251,243,239,0.7);}
+  .scroll-hint{
+    position:relative; z-index:2; margin-top:70px; display:flex; align-items:center; gap:12px;
+    color:rgba(251,243,239,0.55); font-size:13px; font-family:'Space Grotesk',sans-serif; letter-spacing:0.08em;
+  }
+  .scroll-hint .line{width:40px; height:1px; background:rgba(251,243,239,0.4);}
+
+  /* SECTION GENERIC */
+  section{padding:100px 0;}
+  @media (max-width:640px){ section{padding:64px 0;} }
+  .section-head{max-width:640px; margin-bottom:56px;}
+  .section-head h2{font-size:clamp(28px,3.4vw,42px); font-weight:600; margin-top:14px; line-height:1.15;}
+  .section-head p{margin-top:16px; color:var(--ink-soft); font-size:16.5px;}
+
+  /* IMPACT NUMBERS */
+  .impact{background:var(--white);}
+  .impact-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:28px;}
+  @media (max-width:900px){ .impact-grid{grid-template-columns:repeat(2,1fr);} }
+  .impact-card{
+    text-align:center; padding:34px 18px; border-radius:var(--radius-lg);
+    background:linear-gradient(180deg, var(--cream) 0%, var(--cream-dim) 100%);
+    border:1px solid rgba(200,27,119,0.08);
+  }
+  .ring-wrap{position:relative; width:120px; height:120px; margin:0 auto 18px;}
+  .ring-wrap svg{transform:rotate(-90deg);}
+  .ring-bg{fill:none; stroke:rgba(90,18,80,0.1); stroke-width:8;}
+  .ring-fg{fill:none; stroke:url(#ringGrad); stroke-width:8; stroke-linecap:round;}
+  .ring-num{
+    position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:22px; color:var(--plum-deep);
+  }
+  .impact-card .lbl{font-weight:600; color:var(--ink); font-size:15px;}
+
+  /* MISSION */
+  .mission{background:var(--cream);}
+  .mission-grid{display:grid; grid-template-columns:0.9fr 1.1fr; gap:64px; align-items:center;}
+  @media (max-width:900px){ .mission-grid{grid-template-columns:1fr;} }
+  .mission-collage{position:relative; height:460px;}
+  .mission-collage img{position:absolute; border-radius:24px; object-fit:cover; box-shadow:var(--shadow-plum);}
+  .mc-1{width:62%; height:78%; top:0; left:0;}
+  .mc-2{width:48%; height:52%; bottom:0; right:0; border:6px solid var(--cream);}
+  .mission-seal{
+    position:absolute; top:-24px; left:-24px; width:96px; height:96px; border-radius:50%;
+    background:var(--gold); display:flex; flex-direction:column; align-items:center; justify-content:center;
+    color:var(--plum-deep); font-family:'Space Grotesk',sans-serif; box-shadow:0 14px 30px -12px rgba(0,0,0,0.35);
+    z-index:3;
+  }
+  .mission-seal .yr{font-weight:700; font-size:18px;}
+  .mission-seal .lb{font-size:9px; letter-spacing:0.08em; text-transform:uppercase;}
+  .values-row{display:grid; grid-template-columns:repeat(4,1fr); gap:20px; margin-top:44px;}
+  @media (max-width:760px){ .values-row{grid-template-columns:repeat(2,1fr);} }
+  .value-item{display:flex; flex-direction:column; gap:10px;}
+  .value-badge{
+    width:52px; height:52px; border-radius:50%;
+    border:2px solid var(--magenta); display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces',serif; font-style:italic; font-weight:600; color:var(--magenta); font-size:18px;
+  }
+  .value-item h4{font-size:16px; font-weight:600;}
+  .value-item p{font-size:14px; color:var(--ink-soft); margin:0;}
+
+  /* PROGRAMS */
+  .programs{background:linear-gradient(180deg, var(--white), var(--cream-dim));}
+  .program-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:20px;}
+  @media (max-width:920px){ .program-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:560px){ .program-grid{grid-template-columns:1fr;} }
+  .program-card{
+    background:var(--white); border-radius:var(--radius-md); padding:26px 22px;
+    border:1px solid rgba(90,18,80,0.08);
+    transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  }
+  .program-card:hover{transform:translateY(-4px); box-shadow:0 20px 40px -22px rgba(200,27,119,0.35); border-color:rgba(200,27,119,0.25);}
+  .program-badge{
+    width:44px; height:44px; border-radius:50%;
+    background:linear-gradient(135deg, var(--magenta), var(--plum-mid));
+    color:var(--white); display:flex; align-items:center; justify-content:center;
+    font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:14px;
+    margin-bottom:16px;
+  }
+  .program-card h4{font-size:16px; font-weight:600; margin-bottom:8px;}
+  .program-card p{font-size:13.5px; color:var(--ink-soft); margin:0;}
+
+  /* PROJECTS */
+  .projects{background:var(--white);}
+  .project-scroller{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+  @media (max-width:920px){ .project-scroller{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:640px){ .project-scroller{grid-template-columns:1fr;} }
+  .project-card{
+    position:relative; border-radius:var(--radius-lg); overflow:hidden; height:340px;
+    box-shadow:var(--shadow-plum);
+  }
+  .project-card img{width:100%; height:100%; object-fit:cover; transition:transform .5s ease;}
+  .project-card:hover img{transform:scale(1.06);}
+  .project-overlay{
+    position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(42,9,39,0) 30%, rgba(42,9,39,0.92) 100%);
+    display:flex; flex-direction:column; justify-content:flex-end; padding:24px; color:var(--white);
+  }
+  .project-tag{
+    align-self:flex-start; background:var(--gold); color:var(--plum-deep);
+    font-family:'Space Grotesk',sans-serif; font-size:11px; font-weight:700; letter-spacing:0.04em;
+    padding:5px 12px; border-radius:100px; margin-bottom:12px;
+  }
+  .project-overlay h3{color:var(--white); font-size:21px; font-weight:600;}
+  .project-overlay .meta{font-size:12.5px; color:rgba(251,243,239,0.7); margin-top:4px;}
+  .project-overlay p{font-size:13.5px; color:rgba(251,243,239,0.88); margin-top:10px;}
+
+  /* TESTIMONIALS */
+  .testimonials{background:var(--plum-deep); color:var(--cream);}
+  .testimonials .section-head p{color:rgba(251,243,239,0.7);}
+  .testimonials .eyebrow{color:var(--gold-soft);}
+  .testimonials .eyebrow::before{background:var(--magenta-bright);}
+  .t-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+  @media (max-width:920px){ .t-grid{grid-template-columns:1fr;} }
+  .t-card{
+    background:rgba(251,243,239,0.06); border:1px solid rgba(232,206,142,0.2);
+    border-radius:var(--radius-lg); padding:34px 28px; position:relative;
+  }
+  .t-quote{
+    width:48px; height:48px; border-radius:50%; background:var(--gold);
+    display:flex; align-items:center; justify-content:center; color:var(--plum-deep);
+    font-family:'Fraunces',serif; font-size:26px; font-weight:700; margin-bottom:20px;
+  }
+  .t-card p.msg{font-size:16px; color:rgba(251,243,239,0.92); font-style:italic; font-family:'Fraunces',serif; font-weight:400;}
+  .t-who{margin-top:22px; display:flex; flex-direction:column;}
+  .t-who .name{font-weight:600; color:var(--gold-soft); font-size:14.5px;}
+  .t-who .role{font-size:12.5px; color:rgba(251,243,239,0.6);}
+
+  /* NEWS */
+  .news{background:var(--cream);}
+  .news-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+  @media (max-width:920px){ .news-grid{grid-template-columns:1fr;} }
+  .news-card{background:var(--white); border-radius:var(--radius-md); padding:26px; border:1px solid rgba(90,18,80,0.08);}
+  .news-meta{display:flex; gap:10px; align-items:center; font-family:'Space Grotesk',sans-serif; font-size:11.5px; color:var(--magenta); text-transform:uppercase; letter-spacing:0.06em;}
+  .news-card h3{font-size:18px; font-weight:600; margin-top:14px; line-height:1.3;}
+  .news-card p{font-size:14px; color:var(--ink-soft); margin-top:10px;}
+  .news-read{display:inline-flex; align-items:center; gap:6px; margin-top:16px; font-weight:600; font-size:13.5px; color:var(--magenta);}
+
+  /* PARTNERS */
+  .partners{background:var(--white); padding:60px 0; border-top:1px solid rgba(90,18,80,0.08); border-bottom:1px solid rgba(90,18,80,0.08);}
+  .partners .wrap{display:flex; align-items:center; gap:40px; flex-wrap:wrap; justify-content:center;}
+  .partners span{
+    font-family:'Space Grotesk',sans-serif; font-size:13px; letter-spacing:0.05em; color:var(--ink-soft);
+    padding:8px 0; border-bottom:2px solid transparent;
+  }
+
+  /* LEGAL AID CTA */
+  .legalaid{
+    background:linear-gradient(120deg, var(--magenta) 0%, var(--plum-mid) 55%, var(--plum-deep) 100%);
+    color:var(--cream); position:relative; overflow:hidden;
+  }
+  .legalaid::before{
+    content:""; position:absolute; width:520px; height:520px; border-radius:50%;
+    border:1px solid rgba(232,206,142,0.25); right:-140px; top:-140px;
+  }
+  .la-grid{display:grid; grid-template-columns:1fr 1fr; gap:56px; position:relative; z-index:2;}
+  @media (max-width:900px){ .la-grid{grid-template-columns:1fr;} }
+  .la-grid h2{color:var(--white); font-size:clamp(28px,3.4vw,40px);}
+  .la-grid p{color:rgba(251,243,239,0.85); margin-top:16px; font-size:16px;}
+  .la-features{display:flex; gap:14px; flex-wrap:wrap; margin-top:26px;}
+  .la-feature{
+    display:flex; align-items:center; gap:8px; font-size:13.5px; font-weight:600;
+    background:rgba(251,243,239,0.12); border:1px solid rgba(251,243,239,0.25);
+    padding:9px 16px; border-radius:100px;
+  }
+  .la-feature .dot{width:7px; height:7px; border-radius:50%; background:var(--gold);}
+  .la-emergency{
+    margin-top:26px; padding:16px 20px; border-radius:16px; background:rgba(42,9,39,0.35);
+    border:1px solid rgba(232,206,142,0.3); font-size:14px;
+  }
+  .la-emergency b{color:var(--gold-soft);}
+  .la-form{
+    background:var(--white); border-radius:var(--radius-lg); padding:36px; color:var(--ink);
+    box-shadow:0 30px 60px -20px rgba(0,0,0,0.4);
+  }
+  .la-form h3{font-size:20px; font-weight:600; margin-bottom:18px;}
+  .field{margin-bottom:16px;}
+  .field label{display:block; font-size:12.5px; font-weight:600; color:var(--ink-soft); margin-bottom:6px;}
+  .field input, .field select, .field textarea{
+    width:100%; padding:12px 14px; border-radius:12px; border:1.5px solid rgba(90,18,80,0.18);
+    font-family:'Work Sans',sans-serif; font-size:14px; background:var(--cream); color:var(--ink);
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{outline:2px solid var(--magenta); outline-offset:1px; border-color:var(--magenta);}
+  .field-row{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  @media (max-width:480px){ .field-row{grid-template-columns:1fr;} }
+  .consent{display:flex; gap:10px; align-items:flex-start; font-size:12.5px; color:var(--ink-soft); margin-bottom:18px;}
+  .la-form .btn-fill{width:100%;}
+
+  /* DONATE / NEWSLETTER */
+  .support{background:var(--cream-dim);}
+  .support-grid{display:grid; grid-template-columns:1fr 1fr; gap:24px;}
+  @media (max-width:800px){ .support-grid{grid-template-columns:1fr;} }
+  .support-card{
+    background:var(--white); border-radius:var(--radius-lg); padding:38px; border:1px solid rgba(90,18,80,0.08);
+  }
+  .support-card h3{font-size:22px; font-weight:600; margin-bottom:12px;}
+  .support-card p{color:var(--ink-soft); font-size:14.5px; margin-bottom:22px;}
+  .support-card .row{display:flex; gap:14px; flex-wrap:wrap;}
+  .nl-input-row{display:flex; gap:10px;}
+  .nl-input-row input{flex:1; padding:13px 16px; border-radius:100px; border:1.5px solid rgba(90,18,80,0.18); font-family:'Work Sans',sans-serif; background:var(--cream);}
+
+  /* FOOTER */
+  footer{background:var(--plum-deep); color:rgba(251,243,239,0.82); padding:80px 0 30px;}
+  .footer-top{display:grid; grid-template-columns:1.3fr 1fr 1fr 1fr; gap:40px; padding-bottom:50px; border-bottom:1px solid rgba(251,243,239,0.12);}
+  @media (max-width:900px){ .footer-top{grid-template-columns:1fr 1fr;} }
+  @media (max-width:560px){ .footer-top{grid-template-columns:1fr;} }
+  .footer-brand{display:flex; align-items:center; gap:12px; margin-bottom:16px;}
+  .footer-brand img{height:48px; border-radius:50%;}
+  .footer-brand .b1{font-family:'Fraunces',serif; font-weight:600; color:var(--white); font-size:17px;}
+  .footer-brand .b2{font-size:11.5px; color:rgba(251,243,239,0.55);}
+  footer h4{color:var(--gold-soft); font-family:'Space Grotesk',sans-serif; font-size:12.5px; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:18px;}
+  footer .office{margin-bottom:16px; font-size:14px;}
+  footer .office .city{font-weight:600; color:var(--white); display:block; margin-bottom:2px;}
+  footer .office a{color:rgba(251,243,239,0.7);}
+  footer ul{list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:10px; font-size:14px;}
+  footer ul a:hover{color:var(--gold-soft);}
+  .footer-bottom{display:flex; justify-content:space-between; align-items:center; padding-top:26px; font-size:12.5px; color:rgba(251,243,239,0.5); flex-wrap:wrap; gap:12px;}
+
+  .reveal{opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal.visible{opacity:1; transform:translateY(0);}
+
+  /* ===== TABLET (768–1024px) ===== */
+  @media (max-width:1024px){
+    nav.wrap{height:74px;}
+    .hero{padding:76px 0 90px;}
+    .la-grid{gap:40px;}
+    .footer-top{grid-template-columns:1fr 1fr;}
+  }
+
+  /* ===== PHONE (≤ 640px) ===== */
+  @media (max-width:640px){
+    nav.wrap{height:68px;}
+    .brand img{height:38px;}
+    .brand-text .b1{font-size:15px;}
+    .brand-text .b2{display:none;}
+    .navcta .btn-fill{padding:10px 18px; font-size:13.5px;}
+    .hero{padding:52px 0 64px;}
+    .hero-tags{margin-bottom:18px;}
+    .hero-ctas{gap:10px;}
+    .hero-ctas .btn{flex:1 1 auto; padding:12px 16px; font-size:13.5px;}
+    .hero-visual{aspect-ratio:1/1;}
+    .stat-float{padding:14px 16px; gap:10px; left:12px; bottom:12px; right:12px;}
+    .stat-float .ring{width:44px; height:44px; font-size:9.5px;}
+    .scroll-hint{margin-top:44px;}
+    .impact-grid{grid-template-columns:repeat(2,1fr); gap:16px;}
+    .ring-wrap{width:96px; height:96px;}
+    .ring-wrap svg{width:96px; height:96px;}
+    .mission-collage{height:320px;}
+    .mission-seal{width:74px; height:74px; top:-16px; left:-16px;}
+    .mission-seal .yr{font-size:15px;}
+    .project-card{height:280px;}
+    .la-form{padding:26px 20px;}
+    .support-card{padding:26px 22px;}
+    .footer-top{grid-template-columns:1fr; gap:32px;}
+    .footer-bottom{flex-direction:column; align-items:flex-start;}
+    section{padding:56px 0;}
+    .section-head{margin-bottom:38px;}
+  }
+
+  /* ===== SMALL PHONE (≤ 380px) ===== */
+  @media (max-width:380px){
+    .wrap{padding:0 16px;}
+    .hero-ctas .btn{width:100%;}
+    .impact-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="brand">
+      <img src="data:image/png;base64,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" alt="HRDC logo">
+      <div class="brand-text">
+        <span class="b1">HRDC</span>
+        <span class="b2" data-en="Human Rights in Democracy" data-sq="Human Rights në Demokraci">Human Rights in Democracy</span>
+      </div>
+    </div>
+    <div class="navlinks">
+      <a href="#about" data-en="About" data-sq="Rreth Nesh">About</a>
+      <a href="#work" data-en="Our Work" data-sq="Puna Jonë">Our Work</a>
+      <a href="#projects" data-en="Projects" data-sq="Projektet">Projects</a>
+      <a href="#news" data-en="News" data-sq="Lajme">News</a>
+      <a href="#legal-aid" data-en="Legal Aid" data-sq="Ndihmë Ligjore">Legal Aid</a>
+      <a href="#contact" data-en="Contact" data-sq="Kontakt">Contact</a>
+    </div>
+    <div class="navcta">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button class="lang-btn active" id="langEnBtn" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" id="langSqBtn" onclick="setLang('sq')">SQ</button>
+      </div>
+      <a class="btn btn-outline" href="#legal-aid" data-en="Get Legal Help" data-sq="Ndihmë Ligjore">Get Legal Help</a>
+      <a class="btn btn-fill" href="#donate" data-en="Donate" data-sq="Dhuro">Donate</a>
+      <button class="hamburger" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false" onclick="toggleDrawer()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleDrawer()"></div>
+<div class="mobile-drawer" id="mobileDrawer">
+  <button class="drawer-close" aria-label="Close menu" onclick="toggleDrawer()">&times;</button>
+  <a href="#about" onclick="toggleDrawer()" data-en="About" data-sq="Rreth Nesh">About</a>
+  <a href="#work" onclick="toggleDrawer()" data-en="Our Work" data-sq="Puna Jonë">Our Work</a>
+  <a href="#projects" onclick="toggleDrawer()" data-en="Projects" data-sq="Projektet">Projects</a>
+  <a href="#news" onclick="toggleDrawer()" data-en="News" data-sq="Lajme">News</a>
+  <a href="#legal-aid" onclick="toggleDrawer()" data-en="Legal Aid" data-sq="Ndihmë Ligjore">Legal Aid</a>
+  <a href="#contact" onclick="toggleDrawer()" data-en="Contact" data-sq="Kontakt">Contact</a>
+  <a class="btn btn-fill" href="#donate" onclick="toggleDrawer()" data-en="Donate" data-sq="Dhuro">Donate</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" style="padding-top:96px;">
+  <div class="hero-badge-ring"></div>
+  <div class="wrap">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-tags">
+          <span class="tag-pill" data-en="Est. 2002" data-sq="Themeluar 2002">Est. 2002</span>
+          <span class="tag-pill">Tirana</span>
+          <span class="tag-pill">Kamza</span>
+          <span class="tag-pill">Tropoja</span>
+        </div>
+        <h1 data-en="Protecting rights.<br>Strengthening <em class=&quot;accent&quot;>her</em> voice.<br>Empowering everyone." data-sq="Mbrojmë të drejtat.<br>Fuqizojmë zërin <em class=&quot;accent&quot;>e saj</em>.<br>Fuqizojmë çdokënd.">Protecting rights.<br>Strengthening <em class="accent">her</em> voice.<br>Empowering everyone.</h1>
+        <p class="lead" data-en="The Human Rights in Democracy Centre is an independent, non-partisan Albanian organization defending fundamental rights, providing free legal aid, and building a more just society for all." data-sq="Qendra për Human Rights në Demokraci është një organizatë shqiptare e pavarur dhe jopartiake, që mbron të drejtat themelore, ofron ndihmë ligjore falas dhe ndërton një shoqëri më të drejtë për të gjithë.">The Human Rights in Democracy Centre is an independent, non-partisan Albanian organization defending fundamental rights, providing free legal aid, and building a more just society for all.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-fill" href="#about" data-en="Learn More" data-sq="Mëso Më Shumë">Learn More</a>
+          <a class="btn btn-gold" href="#legal-aid" data-en="Get Legal Help" data-sq="Kërko Ndihmë Ligjore">Get Legal Help</a>
+          <a class="btn btn-outline-light" href="#donate" data-en="Donate" data-sq="Dhuro">Donate</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.pexels.com/photos/6412579/pexels-photo-6412579.jpeg?w=1200" alt="Solidarity">
+        <div class="stat-float">
+          <div class="ring">3.8K+</div>
+          <div>
+            <div class="num" data-en="Legal cases" data-sq="Raste ligjore">Legal cases</div>
+            <div class="lbl" data-en="won since 2002" data-sq="fituar që nga 2002">won since 2002</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-hint"><span class="line"></span> <span data-en="Scroll to explore" data-sq="Lëviz poshtë për të eksploruar">Scroll to explore</span></div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section class="impact" id="about">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow" data-en="Impact in numbers" data-sq="Ndikimi në shifra">Impact in numbers</div>
+      <h2 data-en="Two decades of persistent, measurable change across Albania." data-sq="Dy dekada ndryshimi të vazhdueshëm dhe të matshëm në të gjithë Shqipërinë.">Two decades of persistent, measurable change across Albania.</h2>
+    </div>
+    <svg width="0" height="0">
+      <defs>
+        <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#C81B77"/>
+          <stop offset="100%" stop-color="#C9A24B"/>
+        </linearGradient>
+      </defs>
+    </svg>
+    <div class="impact-grid">
+      <div class="impact-card reveal">
+        <div class="ring-wrap">
+          <svg viewBox="0 0 120 120" width="120" height="120">
+            <circle class="ring-bg" cx="60" cy="60" r="52"/>
+            <circle class="ring-fg" cx="60" cy="60" r="52" stroke-dasharray="326" stroke-dashoffset="40"/>
+          </svg>
+          <div class="ring-num">22+</div>
+        </div>
+        <div class="lbl" data-en="Years of advocacy" data-sq="Vite avokimi">Years of advocacy</div>
+      </div>
+      <div class="impact-card reveal">
+        <div class="ring-wrap">
+          <svg viewBox="0 0 120 120" width="120" height="120">
+            <circle class="ring-bg" cx="60" cy="60" r="52"/>
+            <circle class="ring-fg" cx="60" cy="60" r="52" stroke-dasharray="326" stroke-dashoffset="20"/>
+          </svg>
+          <div class="ring-num">40K+</div>
+        </div>
+        <div class="lbl" data-en="Citizens supported" data-sq="Qytetarë të ndihmuar">Citizens supported</div>
+      </div>
+      <div class="impact-card reveal">
+        <div class="ring-wrap">
+          <svg viewBox="0 0 120 120" width="120" height="120">
+            <circle class="ring-bg" cx="60" cy="60" r="52"/>
+            <circle class="ring-fg" cx="60" cy="60" r="52" stroke-dasharray="326" stroke-dashoffset="60"/>
+          </svg>
+          <div class="ring-num">3.8K+</div>
+        </div>
+        <div class="lbl" data-en="Legal cases handled" data-sq="Raste ligjore të trajtuara">Legal cases handled</div>
+      </div>
+      <div class="impact-card reveal">
+        <div class="ring-wrap">
+          <svg viewBox="0 0 120 120" width="120" height="120">
+            <circle class="ring-bg" cx="60" cy="60" r="52"/>
+            <circle class="ring-fg" cx="60" cy="60" r="52" stroke-dasharray="326" stroke-dashoffset="80"/>
+          </svg>
+          <div class="ring-num">120+</div>
+        </div>
+        <div class="lbl" data-en="Reports &amp; publications" data-sq="Raporte &amp; botime">Reports &amp; publications</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION -->
+<section class="mission">
+  <div class="wrap">
+    <div class="mission-grid">
+      <div class="mission-collage reveal">
+        <div class="mission-seal"><span class="yr">2002</span><span class="lb" data-en="Est." data-sq="Themel.">Est.</span></div>
+        <img class="mc-1" src="https://images.pexels.com/photos/7951932/pexels-photo-7951932.jpeg?w=1200" alt="Women community">
+        <img class="mc-2" src="https://images.pexels.com/photos/8770950/pexels-photo-8770950.jpeg?w=1200" alt="Community">
+      </div>
+      <div class="reveal">
+        <div class="eyebrow" data-en="Our mission" data-sq="Misioni ynë">Our mission</div>
+        <h2 data-en="A future where every voice is heard, protected, and free." data-sq="Një e ardhme ku çdo zë dëgjohet, mbrohet dhe është i lirë.">A future where every voice is heard, protected, and free.</h2>
+        <p style="margin-top:16px; color:var(--ink-soft); font-size:16px;" data-en="We stand with survivors of violence, marginalized communities, and citizens denied their rights. Through free legal aid, rigorous research, community education, and unwavering advocacy, HRDC turns the promise of human rights into everyday reality." data-sq="Ne qëndrojmë pranë të mbijetuarve të dhunës, komuniteteve të margjinalizuara dhe qytetarëve të mohuar nga të drejtat e tyre. Nëpërmjet ndihmës ligjore falas, kërkimit rigoroz, edukimit të komunitetit dhe avokimit të vazhdueshëm, HRDC e shndërron premtimin e të drejtave të njeriut në realitet të përditshëm.">We stand with survivors of violence, marginalized communities, and citizens denied their rights. Through free legal aid, rigorous research, community education, and unwavering advocacy, HRDC turns the promise of human rights into everyday reality.</p>
+        <div class="values-row">
+          <div class="value-item">
+            <div class="value-badge">J</div>
+            <h4 data-en="Justice" data-sq="Drejtësi">Justice</h4>
+            <p data-en="Equal protection under the law for every person, without exception." data-sq="Mbrojtje e barabartë ligjore për çdo person, pa përjashtim.">Equal protection under the law for every person, without exception.</p>
+          </div>
+          <div class="value-item">
+            <div class="value-badge">D</div>
+            <h4 data-en="Dignity" data-sq="Dinjitet">Dignity</h4>
+            <p data-en="Every human being deserves respect, safety, and a voice." data-sq="Çdo qenie njerëzore meriton respekt, siguri dhe zë.">Every human being deserves respect, safety, and a voice.</p>
+          </div>
+          <div class="value-item">
+            <div class="value-badge">I</div>
+            <h4 data-en="Integrity" data-sq="Integritet">Integrity</h4>
+            <p data-en="Independent, transparent, and evidence-based — always." data-sq="Të pavarur, transparentë dhe të bazuar në fakte — gjithmonë.">Independent, transparent, and evidence-based — always.</p>
+          </div>
+          <div class="value-item">
+            <div class="value-badge">S</div>
+            <h4 data-en="Solidarity" data-sq="Solidaritet">Solidarity</h4>
+            <p data-en="We stand with those most excluded, wherever they are." data-sq="Qëndrojmë pranë atyre më të përjashtuarve, kudo që ndodhen.">We stand with those most excluded, wherever they are.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMS -->
+<section class="programs" id="work">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow" data-en="What we do" data-sq="Çfarë bëjmë">What we do</div>
+      <h2 data-en="Twelve programs. One unwavering commitment." data-sq="Dymbëdhjetë programe. Një angazhim i palëkundur.">Twelve programs. One unwavering commitment.</h2>
+      <p data-en="From courtrooms to classrooms, we defend rights across every sphere of Albanian life." data-sq="Nga sallat e gjyqit tek klasat shkollore, ne mbrojmë të drejtat në çdo sferë të jetës shqiptare.">From courtrooms to classrooms, we defend rights across every sphere of Albanian life.</p>
+    </div>
+    <div class="program-grid">
+      <div class="program-card reveal"><div class="program-badge">01</div><h4 data-en="Human Rights Protection" data-sq="Mbrojtja e të Drejtave të Njeriut">Human Rights Protection</h4><p data-en="Monitoring, documenting, and responding to rights violations." data-sq="Monitorim, dokumentim dhe reagim ndaj shkeljeve të të drejtave.">Monitoring, documenting, and responding to rights violations.</p></div>
+      <div class="program-card reveal"><div class="program-badge">02</div><h4 data-en="Free Legal Aid" data-sq="Ndihmë Ligjore Falas">Free Legal Aid</h4><p data-en="Confidential legal representation for those who cannot afford it." data-sq="Përfaqësim ligjor konfidencial për ata që nuk mund ta përballojnë.">Confidential legal representation for those who cannot afford it.</p></div>
+      <div class="program-card reveal"><div class="program-badge">03</div><h4 data-en="Women's Rights" data-sq="Të Drejtat e Grave">Women's Rights</h4><p data-en="Fighting gender-based violence and championing equality." data-sq="Luftë kundër dhunës me bazë gjinore dhe promovim i barazisë.">Fighting gender-based violence and championing equality.</p></div>
+      <div class="program-card reveal"><div class="program-badge">04</div><h4 data-en="Democracy &amp; Rule of Law" data-sq="Demokracia &amp; Shteti i së Drejtës">Democracy &amp; Rule of Law</h4><p data-en="Strengthening institutions and civic participation." data-sq="Forcimi i institucioneve dhe pjesëmarrjes qytetare.">Strengthening institutions and civic participation.</p></div>
+      <div class="program-card reveal"><div class="program-badge">05</div><h4 data-en="Domestic Violence Prevention" data-sq="Parandalimi i Dhunës në Familje">Domestic Violence Prevention</h4><p data-en="Shelter referrals, safety planning, and survivor support." data-sq="Referime në strehëza, planifikim sigurie dhe mbështetje për të mbijetuarat.">Shelter referrals, safety planning, and survivor support.</p></div>
+      <div class="program-card reveal"><div class="program-badge">06</div><h4 data-en="Youth Empowerment" data-sq="Fuqizimi i të Rinjve">Youth Empowerment</h4><p data-en="Leadership, rights education, and mentorship for young Albanians." data-sq="Lidership, edukim mbi të drejtat dhe mentorim për të rinjtë shqiptarë.">Leadership, rights education, and mentorship for young Albanians.</p></div>
+      <div class="program-card reveal"><div class="program-badge">07</div><h4 data-en="Minority Rights" data-sq="Të Drejtat e Minoriteteve">Minority Rights</h4><p data-en="Advocacy with and for Roma, Egyptian, and LGBTQI+ communities." data-sq="Avokim me dhe për komunitetet rom, egjiptian dhe LGBTQI+.">Advocacy with and for Roma, Egyptian, and LGBTQI+ communities.</p></div>
+      <div class="program-card reveal"><div class="program-badge">08</div><h4 data-en="Prison Monitoring" data-sq="Monitorimi i Burgjeve">Prison Monitoring</h4><p data-en="Independent oversight of detention centers and prisons." data-sq="Mbikëqyrje e pavarur e qendrave të paraburgimit dhe burgjeve.">Independent oversight of detention centers and prisons.</p></div>
+      <div class="program-card reveal"><div class="program-badge">09</div><h4 data-en="Justice Reform" data-sq="Reforma në Drejtësi">Justice Reform</h4><p data-en="Policy analysis and legislative advocacy for a fairer system." data-sq="Analizë politikash dhe avokim legjislativ për një sistem më të drejtë.">Policy analysis and legislative advocacy for a fairer system.</p></div>
+      <div class="program-card reveal"><div class="program-badge">10</div><h4 data-en="Advocacy" data-sq="Avokim">Advocacy</h4><p data-en="National and international campaigns for legal change." data-sq="Fushata kombëtare dhe ndërkombëtare për ndryshim ligjor.">National and international campaigns for legal change.</p></div>
+      <div class="program-card reveal"><div class="program-badge">11</div><h4 data-en="Rights Education" data-sq="Edukimi për të Drejtat">Rights Education</h4><p data-en="Trainings, workshops, and public awareness campaigns." data-sq="Trajnime, seminare dhe fushata ndërgjegjësimi publik.">Trainings, workshops, and public awareness campaigns.</p></div>
+      <div class="program-card reveal"><div class="program-badge">12</div><h4 data-en="Research" data-sq="Kërkim">Research</h4><p data-en="Data-driven reports informing policy and public debate." data-sq="Raporte të bazuara në të dhëna që informojnë politikëbërjen dhe debatin publik.">Data-driven reports informing policy and public debate.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects" id="projects">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow" data-en="Featured projects" data-sq="Projekte kryesore">Featured projects</div>
+      <h2 data-en="Ongoing work, tangible outcomes." data-sq="Punë e vazhdueshme, rezultate konkrete.">Ongoing work, tangible outcomes.</h2>
+    </div>
+    <div class="project-scroller">
+      <div class="project-card reveal">
+        <img src="https://images.pexels.com/photos/7951932/pexels-photo-7951932.jpeg?w=1200" alt="Voices Unheard">
+        <div class="project-overlay">
+          <span class="project-tag" data-en="Legal Aid" data-sq="Ndihmë Ligjore">Legal Aid</span>
+          <h3>Voices Unheard</h3>
+          <div class="meta">EU IPA III · 2023–2025</div>
+          <p data-en="Free legal representation for survivors of domestic violence in northern Albania." data-sq="Përfaqësim ligjor falas për të mbijetuarat e dhunës në familje në veri të Shqipërisë.">Free legal representation for survivors of domestic violence in northern Albania.</p>
+        </div>
+      </div>
+      <div class="project-card reveal">
+        <img src="https://images.unsplash.com/photo-1511898634545-c01af8a54dd5?w=1600&q=80" alt="Democracy Watch">
+        <div class="project-overlay">
+          <span class="project-tag" data-en="Democracy" data-sq="Demokraci">Democracy</span>
+          <h3>Democracy Watch</h3>
+          <div class="meta">OSCE Presence · 2024–2026</div>
+          <p data-en="Independent monitoring of electoral integrity and civic space." data-sq="Monitorim i pavarur i integritetit zgjedhor dhe hapësirës qytetare.">Independent monitoring of electoral integrity and civic space.</p>
+        </div>
+      </div>
+      <div class="project-card reveal">
+        <img src="https://images.pexels.com/photos/8770950/pexels-photo-8770950.jpeg?w=1200" alt="Equal Ground">
+        <div class="project-overlay">
+          <span class="project-tag" data-en="Gender Equality" data-sq="Barazia Gjinore">Gender Equality</span>
+          <h3>Equal Ground</h3>
+          <div class="meta">UN Women · 2024–2025</div>
+          <p data-en="Community-based gender equality trainings in 8 municipalities." data-sq="Trajnime komunitare mbi barazinë gjinore në 8 bashki.">Community-based gender equality trainings in 8 municipalities.</p>
+        </div>
+      </div>
+      <div class="project-card reveal">
+        <img src="https://images.pexels.com/photos/20333030/pexels-photo-20333030.jpeg?w=1200" alt="Youth for Rights">
+        <div class="project-overlay">
+          <span class="project-tag" data-en="Youth" data-sq="Të Rinj">Youth</span>
+          <h3>Youth for Rights</h3>
+          <div class="meta">Council of Europe · 2023–2025</div>
+          <p data-en="Youth-led human rights education in secondary schools." data-sq="Edukim mbi të drejtat e njeriut i udhëhequr nga të rinj në shkollat e mesme.">Youth-led human rights education in secondary schools.</p>
+        </div>
+      </div>
+      <div class="project-card reveal">
+        <img src="https://images.pexels.com/photos/10855590/pexels-photo-10855590.jpeg?w=1200" alt="Behind the Walls">
+        <div class="project-overlay">
+          <span class="project-tag" data-en="Human Rights" data-sq="Të Drejtat e Njeriut">Human Rights</span>
+          <h3>Behind the Walls</h3>
+          <div class="meta">Sigrid Rausing Trust · 2022–2025</div>
+          <p data-en="Independent monitoring of detention conditions across Albania." data-sq="Monitorim i pavarur i kushteve të paraburgimit në të gjithë Shqipërinë.">Independent monitoring of detention conditions across Albania.</p>
+        </div>
+      </div>
+      <div class="project-card reveal">
+        <img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?w=1200&q=80" alt="Justice at the Border">
+        <div class="project-overlay">
+          <span class="project-tag" data-en="Legal Aid" data-sq="Ndihmë Ligjore">Legal Aid</span>
+          <h3>Justice at the Border</h3>
+          <div class="meta">Embassy of the Netherlands · 2024–2026</div>
+          <p data-en="Legal aid and rights monitoring in the remote Tropoja region." data-sq="Ndihmë ligjore dhe monitorim të drejtash në rajonin e largët të Tropojës.">Legal aid and rights monitoring in the remote Tropoja region.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow" data-en="Voices we serve" data-sq="Zërat që shërbejmë">Voices we serve</div>
+      <h2 style="color:var(--white);" data-en="Real people. Real change." data-sq="Njerëz realë. Ndryshim real.">Real people. Real change.</h2>
+    </div>
+    <div class="t-grid">
+      <div class="t-card reveal">
+        <div class="t-quote">&#8220;</div>
+        <p class="msg" data-en="HRDC gave me the courage and the lawyer I needed to leave. Today my children are safe." data-sq="HRDC më dha guximin dhe avokaten që më duhej për të ikur. Sot fëmijët e mi janë të sigurt.">HRDC gave me the courage and the lawyer I needed to leave. Today my children are safe.</p>
+        <div class="t-who"><span class="name">Elira</span><span class="role" data-en="Domestic violence survivor, Kamza" data-sq="E mbijetuar e dhunës në familje, Kamzë">Domestic violence survivor, Kamza</span></div>
+      </div>
+      <div class="t-card reveal">
+        <div class="t-quote">&#8220;</div>
+        <p class="msg" data-en="The team stood beside our community when no one else would. Our rights are law, not favors." data-sq="Ekipi qëndroi pranë komunitetit tonë kur askush tjetër nuk e bëri. Të drejtat tona janë ligj, jo favore.">The team stood beside our community when no one else would. Our rights are law, not favors.</p>
+        <div class="t-who"><span class="name">Besnik</span><span class="role" data-en="Roma community leader, Tirana" data-sq="Lider i komunitetit rom, Tiranë">Roma community leader, Tirana</span></div>
+      </div>
+      <div class="t-card reveal">
+        <div class="t-quote">&#8220;</div>
+        <p class="msg" data-en="Their training changed how our municipality handles gender-based violence complaints." data-sq="Trajnimi i tyre ndryshoi mënyrën se si bashkia jonë trajton ankesat për dhunën me bazë gjinore.">Their training changed how our municipality handles gender-based violence complaints.</p>
+        <div class="t-who"><span class="name">Ana K.</span><span class="role" data-en="Municipal official, Tropoja" data-sq="Zyrtare bashkiake, Tropojë">Municipal official, Tropoja</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section class="news" id="news">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow" data-en="Latest" data-sq="Të fundit">Latest</div>
+      <h2 data-en="News, reports &amp; publications" data-sq="Lajme, raporte &amp; botime">News, reports &amp; publications</h2>
+    </div>
+    <div class="news-grid">
+      <div class="news-card reveal">
+        <div class="news-meta"><span data-en="Report" data-sq="Raport">Report</span> · May 22, 2025 · 8 <span data-en="min" data-sq="min">min</span></div>
+        <h3 data-en="Access to Justice in Albania: 2025 Annual Assessment" data-sq="Qasja në Drejtësi në Shqipëri: Vlerësimi Vjetor 2025">Access to Justice in Albania: 2025 Annual Assessment</h3>
+        <p data-en="Our flagship report documenting systemic barriers and reform priorities." data-sq="Raporti ynë kryesor që dokumenton pengesat sistemike dhe prioritetet e reformës.">Our flagship report documenting systemic barriers and reform priorities.</p>
+        <span class="news-read" data-en="Read more &rarr;" data-sq="Lexo më shumë &rarr;">Read more &rarr;</span>
+      </div>
+      <div class="news-card reveal">
+        <div class="news-meta"><span data-en="News" data-sq="Lajme">News</span> · May 8, 2025 · 3 <span data-en="min" data-sq="min">min</span></div>
+        <h3 data-en="HRDC opens new Legal Aid Point in Tropoja" data-sq="HRDC hap Pikë të re Ndihme Ligjore në Tropojë">HRDC opens new Legal Aid Point in Tropoja</h3>
+        <p data-en="Extending free legal services to Albania's most remote communities." data-sq="Zgjerimi i shërbimeve ligjore falas drejt komuniteteve më të largëta të Shqipërisë.">Extending free legal services to Albania's most remote communities.</p>
+        <span class="news-read" data-en="Read more &rarr;" data-sq="Lexo më shumë &rarr;">Read more &rarr;</span>
+      </div>
+      <div class="news-card reveal">
+        <div class="news-meta"><span data-en="Press Release" data-sq="Njoftim për Shtyp">Press Release</span> · Apr 30, 2025 · 5 <span data-en="min" data-sq="min">min</span></div>
+        <h3 data-en="Statement on proposed amendments to the Family Code" data-sq="Deklaratë mbi ndryshimet e propozuara në Kodin e Familjes">Statement on proposed amendments to the Family Code</h3>
+        <p data-en="Joint civil society position on protecting survivors of domestic violence." data-sq="Pozicion i përbashkët i shoqërisë civile për mbrojtjen e të mbijetuarave të dhunës në familje.">Joint civil society position on protecting survivors of domestic violence.</p>
+        <span class="news-read" data-en="Read more &rarr;" data-sq="Lexo më shumë &rarr;">Read more &rarr;</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNERS -->
+<div class="partners">
+  <div class="wrap">
+    <span>European Union</span><span>UN Women</span><span>Council of Europe</span><span>OSCE</span>
+    <span>Sigrid Rausing Trust</span><span>Open Society Foundations</span><span>UNDP</span>
+    <span>Embassy of the Netherlands</span><span>Swedish SIDA</span><span>USAID</span>
+  </div>
+</div>
+
+<!-- LEGAL AID -->
+<section class="legalaid" id="legal-aid">
+  <div class="wrap">
+    <div class="la-grid">
+      <div class="reveal">
+        <div class="eyebrow" style="color:var(--gold-soft);"><span></span><span data-en="Confidential · Free · Independent" data-sq="Konfidenciale · Falas · E Pavarur">Confidential · Free · Independent</span></div>
+        <h2 data-en="Need legal help?" data-sq="Keni nevojë për ndihmë ligjore?">Need legal help?</h2>
+        <p data-en="If your rights have been violated, or you are experiencing violence, discrimination, or injustice — you are not alone. Our lawyers are here to help, free of charge, in strict confidence." data-sq="Nëse të drejtat tuaja janë shkelur, ose po përjetoni dhunë, diskriminim apo padrejtësi — nuk jeni vetëm. Avokatët tanë janë këtu për t'ju ndihmuar, falas dhe në konfidencialitet të plotë.">If your rights have been violated, or you are experiencing violence, discrimination, or injustice — you are not alone. Our lawyers are here to help, free of charge, in strict confidence.</p>
+        <div class="la-features">
+          <div class="la-feature"><span class="dot"></span><span data-en="Strictly confidential" data-sq="Rreptësisht konfidenciale">Strictly confidential</span></div>
+          <div class="la-feature"><span class="dot"></span><span data-en="Free of charge" data-sq="Pa pagesë">Free of charge</span></div>
+          <div class="la-feature"><span class="dot"></span><span data-en="Independent lawyers" data-sq="Avokatë të pavarur">Independent lawyers</span></div>
+        </div>
+        <div class="la-emergency"><b data-en="Emergency?" data-sq="Urgjencë?">Emergency?</b> <span data-en="Call the national helpline 116 006 (24/7)." data-sq="Telefononi linjën kombëtare 116 006 (24/7).">Call the national helpline 116 006 (24/7).</span></div>
+      </div>
+      <div class="la-form reveal">
+        <h3 data-en="Send a confidential request" data-sq="Dërgo një kërkesë konfidenciale">Send a confidential request</h3>
+        <div class="field"><label data-en="Your name (or alias)" data-sq="Emri juaj (ose pseudonim)">Your name (or alias)</label><input type="text" placeholder="Optional"></div>
+        <div class="field-row">
+          <div class="field"><label data-en="Email or phone *" data-sq="Email ose telefon *">Email or phone *</label><input type="text" placeholder="Required"></div>
+          <div class="field"><label data-en="City" data-sq="Qyteti">City</label><input type="text" placeholder="Optional"></div>
+        </div>
+        <div class="field"><label data-en="Type of case" data-sq="Lloji i rastit">Type of case</label><select><option data-en="Select" data-sq="Zgjidh">Select</option><option data-en="Domestic violence" data-sq="Dhunë në familje">Domestic violence</option><option data-en="Discrimination" data-sq="Diskriminim">Discrimination</option><option data-en="Other" data-sq="Tjetër">Other</option></select></div>
+        <div class="field"><label data-en="Briefly describe your situation *" data-sq="Përshkruani shkurtimisht situatën tuaj *">Briefly describe your situation *</label><textarea rows="3" placeholder="Required"></textarea></div>
+        <div class="consent"><input type="checkbox" style="margin-top:3px;"> <span data-en="I understand that HRDC will handle my information confidentially." data-sq="E kuptoj që HRDC do t'i trajtojë informacionet e mia në mënyrë konfidenciale.">I understand that HRDC will handle my information confidentially.</span></div>
+        <button class="btn btn-fill" type="button" data-en="Send confidential request" data-sq="Dërgo kërkesën konfidenciale">Send confidential request</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUPPORT -->
+<section class="support" id="donate">
+  <div class="wrap">
+    <div class="support-grid">
+      <div class="support-card reveal">
+        <div class="eyebrow" data-en="Give" data-sq="Dhuro">Give</div>
+        <h3 style="margin-top:14px;" data-en="Your support defends someone's rights today." data-sq="Mbështetja juaj mbron të drejtat e dikujt sot.">Your support defends someone's rights today.</h3>
+        <p data-en="Every contribution funds free legal aid, safe shelter referrals, and independent watchdog work. HRDC accepts no political funding." data-sq="Çdo kontribut financon ndihmën ligjore falas, referimet në strehëza të sigurta dhe punën e pavarur monitoruese. HRDC nuk pranon financim politik.">Every contribution funds free legal aid, safe shelter referrals, and independent watchdog work. HRDC accepts no political funding.</p>
+        <div class="row">
+          <a class="btn btn-fill" href="#" data-en="Donate now" data-sq="Dhuro tani">Donate now</a>
+          <a class="btn btn-outline" href="#" data-en="Become a partner" data-sq="Bëhu partner">Become a partner</a>
+        </div>
+      </div>
+      <div class="support-card reveal">
+        <div class="eyebrow" data-en="Stay close" data-sq="Qëndro afër">Stay close</div>
+        <h3 style="margin-top:14px;" data-en="Stay informed. Stand with us." data-sq="Qëndro i informuar. Qëndro me ne.">Stay informed. Stand with us.</h3>
+        <p data-en="Monthly updates on human rights in Albania — no spam, unsubscribe anytime." data-sq="Përditësime mujore mbi të drejtat e njeriut në Shqipëri — pa spam, çregjistrohu në çdo kohë.">Monthly updates on human rights in Albania — no spam, unsubscribe anytime.</p>
+        <div class="nl-input-row">
+          <input type="email" placeholder="you@email.com">
+          <a class="btn btn-gold" href="#" data-en="Subscribe" data-sq="Abonohu">Subscribe</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">
+          <img src="data:image/png;base64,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" alt="HRDC logo">
+          <div>
+            <div class="b1">HRDC</div>
+            <div class="b2" data-en="Independent · Non-partisan · Since 2002" data-sq="E pavarur · Jopartiake · Që nga 2002">Independent · Non-partisan · Since 2002</div>
+          </div>
+        </div>
+        <p style="font-size:13.5px; color:rgba(251,243,239,0.6); max-width:280px;" data-en="Human Rights in Democracy Centre — protecting rights, strengthening democracy, empowering people across Albania." data-sq="Qendra për Human Rights në Demokraci — duke mbrojtur të drejtat, forcuar demokracinë dhe fuqizuar njerëzit në të gjithë Shqipërinë.">Human Rights in Democracy Centre — protecting rights, strengthening democracy, empowering people across Albania.</p>
+      </div>
+      <div>
+        <h4 data-en="Offices" data-sq="Zyrat">Offices</h4>
+        <div class="office"><span class="city">Tirana</span>Rr. "Ismail Qemali", Tiranë<br><a href="tel:+35542271234">+355 4 227 1234</a></div>
+        <div class="office"><span class="city">Kamza</span>Bul. "Blu", Kamëz<br><a href="tel:+35542275678">+355 4 227 5678</a></div>
+        <div class="office"><span class="city">Tropoja</span>Qendra Komunitare, B. Curri<br><a href="tel:+35542279012">+355 4 227 9012</a></div>
+      </div>
+      <div>
+        <h4 data-en="Quick Links" data-sq="Lidhje të Shpejta">Quick Links</h4>
+        <ul>
+          <li><a href="#about" data-en="About" data-sq="Rreth Nesh">About</a></li>
+          <li><a href="#work" data-en="Our Work" data-sq="Puna Jonë">Our Work</a></li>
+          <li><a href="#projects" data-en="Projects" data-sq="Projektet">Projects</a></li>
+          <li><a href="#news" data-en="News" data-sq="Lajme">News</a></li>
+          <li><a href="#legal-aid" data-en="Legal Aid" data-sq="Ndihmë Ligjore">Legal Aid</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-en="Contact" data-sq="Kontakt">Contact</h4>
+        <ul>
+          <li>info@hrdc.al</li>
+          <li>+355 4 227 1234</li>
+          <li>Tirana · Kamza · Tropoja</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span data-en="© Human Rights in Democracy Centre. All rights reserved. Registered NGO · Albania" data-sq="© Qendra për Human Rights në Demokraci. Të gjitha të drejtat e rezervuara. OJF e Regjistruar · Shqipëri">© Human Rights in Democracy Centre. All rights reserved. Registered NGO · Albania</span>
+      <span data-en="Privacy Policy · Cookie Policy · Terms of Use" data-sq="Politika e Privatësisë · Politika e Cookies · Kushtet e Përdorimit">Privacy Policy · Cookie Policy · Terms of Use</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const els = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, {threshold:0.12});
+  els.forEach(el=>io.observe(el));
+
+  // Mobile drawer
+  const drawer = document.getElementById('mobileDrawer');
+  const backdrop = document.getElementById('drawerBackdrop');
+  const hamburger = document.getElementById('hamburgerBtn');
+  function toggleDrawer(){
+    const isOpen = drawer.classList.toggle('open');
+    backdrop.classList.toggle('open', isOpen);
+    hamburger.classList.toggle('open', isOpen);
+    hamburger.setAttribute('aria-expanded', isOpen);
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  }
+
+  // Language switch (EN default, in-memory only — no persistence)
+  let currentLang = 'en';
+  function setLang(lang){
+    currentLang = lang;
+    document.documentElement.lang = lang;
+    document.getElementById('langEnBtn').classList.toggle('active', lang === 'en');
+    document.getElementById('langSqBtn').classList.toggle('active', lang === 'sq');
+    document.querySelectorAll('[data-en]').forEach(el => {
+      const text = lang === 'sq' ? (el.getAttribute('data-sq') || el.getAttribute('data-en')) : el.getAttribute('data-en');
+      el.innerHTML = text;
+    });
+  }
+</script>
+
+</body>
+</html>
